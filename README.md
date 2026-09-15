@@ -1,2 +1,2 @@
-# polyglot-navigator
-Interactive multilingual learning app combining Language Bridge cognates, Etymology trees, and Code-Switch challenges for English, Spanish, and Arabic
+#  Language-Navigator
+Interactive multilingual educational website combining language bridge and language transfer methodoligies, etymology trees, and challenges for English, Spanish, and Arabic
