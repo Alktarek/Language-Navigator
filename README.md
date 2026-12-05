@@ -1,7 +1,7 @@
 # Language-Navigator
 
 Interactive multilingual learning app combining cognates, etymology trees, and code-switch challenges for English, Spanish, and Arabic.
+It saves English, Spanish, or Arabic text either from a right-click selection or by typing it into the popup.
 
-## Browser extension prototype
+This first prototype targets Chromium browsers (Chrome, Edge, Brave, and similar) using Manifest V3. It does not translate text, sync to the website, or include game activities yet.
 
-A no-build, vanilla JavaScript prototype is in [`extension/`](extension/README.md). It lets you save selected text from a right-click menu or enter it manually, label it English, Spanish, or Arabic, and manage saved entries in the popup. Entries are stored locally in the browser; this version does not translate or sync to the website.
