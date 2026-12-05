@@ -61,10 +61,15 @@ function renderWords(savedWords) {
     removeButton.textContent = "Remove";
     removeButton.setAttribute("aria-label", `Remove ${word.text}`);
     removeButton.addEventListener("click", async () => {
-      const currentWords = await getSavedWords();
-      await saveWords(currentWords.filter((savedWord) => savedWord.id !== word.id));
-      status.textContent = "Word removed.";
-      await refreshWords();
+      try {
+        const currentWords = await getSavedWords();
+        await saveWords(currentWords.filter((savedWord) => savedWord.id !== word.id));
+        status.textContent = "Word removed.";
+        await refreshWords();
+      } catch (error) {
+        console.error("Could not remove saved word:", error);
+        status.textContent = "Could not remove this word. Please try again.";
+      }
     });
 
     bottom.append(source, removeButton);
@@ -85,19 +90,24 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  const savedWords = await getSavedWords();
-  savedWords.push({
-    id: crypto.randomUUID(),
-    text,
-    language: languageInput.value,
-    pageTitle: "",
-    pageUrl: "",
-    createdAt: new Date().toISOString(),
-  });
-  await saveWords(savedWords);
-  textInput.value = "";
-  status.textContent = "Saved on this device.";
-  await refreshWords();
+  try {
+    const savedWords = await getSavedWords();
+    savedWords.push({
+      id: crypto.randomUUID(),
+      text,
+      language: languageInput.value,
+      pageTitle: "",
+      pageUrl: "",
+      createdAt: new Date().toISOString(),
+    });
+    await saveWords(savedWords);
+    textInput.value = "";
+    status.textContent = "Saved on this device.";
+    await refreshWords();
+  } catch (error) {
+    console.error("Could not save manual word:", error);
+    status.textContent = "Could not save this word. Please try again.";
+  }
 });
 
 refreshWords().catch((error) => {

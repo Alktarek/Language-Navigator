@@ -31,19 +31,26 @@ api.runtime.onInstalled.addListener(() => {
 api.contextMenus.onClicked.addListener(async (info, tab) => {
   if (!info.menuItemId.startsWith(MENU_PREFIX) || !info.selectionText) return;
 
+  const text = info.selectionText.trim();
+  if (!text) return;
+
   const languageCode = info.menuItemId.slice(MENU_PREFIX.length);
   if (!LANGUAGES.some((language) => language.code === languageCode)) return;
 
-  const data = await api.storage.local.get({ savedWords: [] });
-  const savedWords = Array.isArray(data.savedWords) ? data.savedWords : [];
-  savedWords.push({
-    id: crypto.randomUUID(),
-    text: info.selectionText.trim(),
-    language: languageCode,
-    pageTitle: tab?.title ?? "",
-    pageUrl: tab?.url ?? "",
-    createdAt: new Date().toISOString(),
-  });
+  try {
+    const data = await api.storage.local.get({ savedWords: [] });
+    const savedWords = Array.isArray(data.savedWords) ? data.savedWords : [];
+    savedWords.push({
+      id: crypto.randomUUID(),
+      text,
+      language: languageCode,
+      pageTitle: tab?.title ?? "",
+      pageUrl: tab?.url ?? "",
+      createdAt: new Date().toISOString(),
+    });
 
-  await api.storage.local.set({ savedWords });
+    await api.storage.local.set({ savedWords });
+  } catch (error) {
+    console.error("Could not save selected word:", error);
+  }
 });
