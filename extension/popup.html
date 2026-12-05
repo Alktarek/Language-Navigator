@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Language-Navigator Word Saver</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">LANGUAGE-NAVIGATOR</p>
+        <h1>Your word collection</h1>
+        <p class="subtitle">Save useful words as you browse. No translation—just your discoveries.</p>
+      </header>
+
+      <form id="word-form">
+        <label for="word-text">Word or phrase</label>
+        <textarea id="word-text" name="text" rows="2" maxlength="2000" required placeholder="Type a word or phrase..."></textarea>
+        <div class="form-row">
+          <label class="language-label" for="word-language">Language</label>
+          <select id="word-language" name="language">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="ar">Arabic</option>
+          </select>
+          <button type="submit">Save word</button>
+        </div>
+      </form>
+
+      <p id="status" role="status" aria-live="polite"></p>
+      <section aria-labelledby="saved-heading">
+        <div class="list-heading">
+          <h2 id="saved-heading">Saved words</h2>
+          <span id="word-count" class="count">0</span>
+        </div>
+        <ul id="word-list" class="word-list"></ul>
+        <p id="empty-state" class="empty-state">Nothing saved yet. Select text on a page and right-click to add your first word.</p>
+      </section>
+      <footer>Saved only in this browser on this device.</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

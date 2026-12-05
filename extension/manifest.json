@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Language-Navigator Word Saver",
+  "version": "0.1.0",
+  "description": "Save English, Spanish, and Arabic words while you browse.",
+  "permissions": ["contextMenus", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Language-Navigator Word Saver",
+    "default_popup": "popup.html"
+  }
+}
